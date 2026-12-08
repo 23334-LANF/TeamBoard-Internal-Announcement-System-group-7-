@@ -1,0 +1,54 @@
+/* Notice board styles (Member 3). Base colours come from teamboard.css. */
+.nb-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+.btn {
+    display: inline-block; font: inherit; cursor: pointer; text-decoration: none;
+    background: var(--primary); color: #fff; border: 1px solid var(--primary);
+    padding: .45rem 1rem; border-radius: 4px;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn-secondary { background: #fff; color: var(--primary); }
+.btn-secondary:hover { background: var(--bg); }
+.btn-danger { background: var(--error-text); border-color: var(--error-text); color: #fff; }
+.btn-danger:hover { background: #6b150f; }
+
+.nb-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.nb-filters a {
+    padding: .3rem .8rem; border: 1px solid var(--border); border-radius: 999px;
+    background: #fff; text-decoration: none;
+}
+.nb-filters a[aria-current="page"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.nb-card {
+    background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--border);
+    border-radius: 6px; padding: 1rem 1.25rem; margin-bottom: 1rem;
+}
+.nb-pinned { border-left-color: var(--focus); }
+.nb-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.nb-card-head h2 { font-size: 1.15rem; margin: 0; }
+.nb-badges { display: flex; gap: .35rem; flex: none; }
+.nb-badge-cat { background: #e3e8ef; }
+.nb-badge-expired { background: var(--error-bg); color: var(--error-text); }
+.nb-meta { color: var(--muted); font-size: .875rem; margin: .35rem 0; }
+.nb-excerpt { margin: .5rem 0 0; }
+.nb-body { margin-top: 1rem; }
+.nb-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.nb-actions form { margin: 0; }
+.nb-live { margin: .5rem 0 0; color: var(--success-text); min-height: 1.5em; }
+
+.nb-form { max-width: 680px; background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 1.5rem; }
+.field { display: flex; flex-direction: column; gap: .25rem; margin-bottom: 1rem; flex: 1; }
+.field label { font-weight: 600; }
+.field input, .field select, .field textarea {
+    font: inherit; padding: .45rem .6rem; border: 1px solid #8a94a3; border-radius: 4px; background: #fff;
+}
+.field [aria-invalid="true"] { border-color: var(--error-text); }
+.field-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.field-error { color: var(--error-text); margin: 0; font-size: .875rem; }
+.field-error:empty { display: none; }
+.hint { color: var(--muted); margin: 0; font-size: .875rem; }
+.hint.near-limit { color: var(--error-text); }
+.field-actions { display: flex; gap: .5rem; }
+
+.empty { background: #fff; border: 1px dashed var(--border); padding: 1rem; border-radius: 6px; }
+.pagination-wrap { margin-top: 1rem; }
