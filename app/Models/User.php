@@ -57,4 +57,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Announcement::class);
     }
+
+    // Member 4: document sharing
+    public function documents(): HasMany
+    {
+        return $this->hasMany(Document::class);
+    }
 }
