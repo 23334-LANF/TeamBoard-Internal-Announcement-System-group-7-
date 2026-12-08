@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\ProfileController;
@@ -19,7 +20,6 @@ Route::middleware('auth')->group(function () {
 
 // --- Placeholders (Member 1). Each owner replaces their own line with their real routes. ---
 Route::middleware('auth')->group(function () {
-    Route::view('/announcements', 'placeholder', ['name' => 'Notices'])->name('announcements.index');   // Member 3
     Route::view('/documents', 'placeholder', ['name' => 'Documents'])->name('documents.index');         // Member 4
 });
 
@@ -29,6 +29,15 @@ Route::middleware('auth')->group(function () {
 });
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('employees', EmployeeController::class)->only(['edit', 'update', 'destroy']);
+});
+
+// --- Notice board (Member 3) ---
+Route::middleware('auth')->group(function () {
+    Route::resource('announcements', AnnouncementController::class);
+});
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::patch('announcements/{announcement}/pin', [AnnouncementController::class, 'togglePin'])
+        ->name('announcements.pin');
 });
 
 require __DIR__.'/auth.php';
