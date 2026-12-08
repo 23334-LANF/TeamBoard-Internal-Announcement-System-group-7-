@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@hasSection('title')@yield('title') | @endif{{ config('app.name', 'TeamBoard') }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('css/teamboard.css') }}">
     @stack('head')
 </head>
@@ -13,26 +14,36 @@
 
     <header class="site-header">
         <nav class="nav" aria-label="Main">
-            <a class="brand" href="{{ url('/') }}">{{ config('app.name', 'TeamBoard') }}</a>
+            <a class="brand" href="{{ route('dashboard') }}">{{ config('app.name', 'TeamBoard') }}</a>
             <ul class="nav-links">
-                <li><a href="{{ Route::has('dashboard') ? route('dashboard') : url('/') }}" @class(['active' => request()->routeIs('dashboard')])>Dashboard</a></li>
+                <li><a href="{{ route('dashboard') }}" @class(['active' => request()->routeIs('dashboard')])>Dashboard</a></li>
                 <li><a href="{{ route('employees.index') }}" @class(['active' => request()->routeIs('employees.*')])>Directory</a></li>
                 <li><a href="{{ route('announcements.index') }}" @class(['active' => request()->routeIs('announcements.*')])>Notices</a></li>
                 <li><a href="{{ route('documents.index') }}" @class(['active' => request()->routeIs('documents.*')])>Documents</a></li>
             </ul>
             @auth
                 <div class="nav-user">
-                    <span>{{ Auth::user()->name }}</span>
-                    @if (Route::has('logout'))
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="link-button">Log out</button>
-                        </form>
-                    @endif
+                    <a href="{{ route('profile.edit') }}" class="nav-profile">
+                        {{ Auth::user()->name }}
+                        @if (Auth::user()->isAdmin())
+                            <span class="badge">Admin</span>
+                        @endif
+                    </a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="link-button">Log out</button>
+                    </form>
                 </div>
             @endauth
         </nav>
     </header>
+
+    {{-- Breeze pages (profile) use <x-app-layout> with an optional header slot --}}
+    @isset($header)
+        <div class="page-header">
+            <div class="container-inner">{{ $header }}</div>
+        </div>
+    @endisset
 
     <main id="main" class="container" tabindex="-1">
         @if (session('status'))
@@ -42,7 +53,9 @@
             <div class="alert alert-error" role="alert">{{ session('error') }}</div>
         @endif
 
+        {{-- Pages either use @extends('layouts.app') + @section('content'), or <x-app-layout> --}}
         @yield('content')
+        {{ $slot ?? '' }}
     </main>
 
     <footer class="site-footer">

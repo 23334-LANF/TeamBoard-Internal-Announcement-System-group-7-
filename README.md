@@ -19,7 +19,7 @@ Employees log in to browse the staff directory, read and post announcements, and
 
 - PHP 8.2 or newer with the `pdo_pgsql` and `pgsql` extensions enabled (check with `php -m`)
 - PostgreSQL 15 or newer
-- Composer, Node.js and npm, Git
+- Composer, Node.js 20.19 or newer (Vite 8 does not run on Node 18) and npm, Git
 
 ## Setup
 
@@ -59,7 +59,21 @@ php artisan serve    # terminal 2, then open http://127.0.0.1:8000
 
 ## Test accounts
 
-Test accounts will be listed here once login and roles are merged.
+After `php artisan migrate --seed` you can log in with:
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | `admin@teamboard.test` | `password` |
+| Employee | `employee@teamboard.test` | `password` |
+
+These are for local development only. New accounts made through **Register** are always employees.
+
+## Roles
+
+- Every user has a `role` column: `employee` (default) or `admin`.
+- Check it in code with `$user->isAdmin()`, or in Blade with `@if (auth()->user()->isAdmin())`.
+- Protect admin-only routes with the `admin` middleware: `Route::middleware(['auth', 'admin'])->group(...)`.
+- In tests, make an admin with `User::factory()->admin()->create()`.
 
 ## Working on the project
 
