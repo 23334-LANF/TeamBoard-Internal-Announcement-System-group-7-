@@ -20,6 +20,7 @@ Employees log in to browse the staff directory, read and post announcements, and
 - PHP 8.2 or newer with the `pdo_pgsql` and `pgsql` extensions enabled (check with `php -m`)
 - PostgreSQL 15 or newer
 - Composer, Node.js 20.19 or newer (Vite 8 does not run on Node 18) and npm, Git
+- **File uploads up to 10 MB:** PHP's default limit is 2 MB. In `php.ini` set `upload_max_filesize = 10M` and `post_max_size = 12M`, then restart Apache or `php artisan serve`. Find the file with `php --ini`.
 
 ## Setup
 
