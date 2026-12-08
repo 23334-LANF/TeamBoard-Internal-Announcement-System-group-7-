@@ -13,6 +13,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(DepartmentSeeder::class); // Member 2: departments must exist before users
+
         // Test accounts for development only. Never use these passwords in production.
         User::factory()->create([
             'name' => 'Admin User',
@@ -28,5 +30,6 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Teammates: add one $this->call(YourSeeder::class); line each below.
+        User::factory(20)->create(); // Member 2: demo staff for the directory
     }
 }
