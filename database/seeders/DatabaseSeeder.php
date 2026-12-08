@@ -31,5 +31,6 @@ class DatabaseSeeder extends Seeder
 
         // Teammates: add one $this->call(YourSeeder::class); line each below.
         User::factory(20)->create(); // Member 2: demo staff for the directory
+        $this->call(AnnouncementSeeder::class); // Member 3: demo notices
     }
 }
