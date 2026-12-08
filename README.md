@@ -76,6 +76,33 @@ These are for local development only. New accounts made through **Register** are
 - Protect admin-only routes with the `admin` middleware: `Route::middleware(['auth', 'admin'])->group(...)`.
 - In tests, make an admin with `User::factory()->admin()->create()`.
 
+## Running the tests
+
+Tests use a separate database, `teamboard_test`, because each test wipes it. Never point tests at `teamboard`.
+
+```bash
+psql -U postgres -c "CREATE DATABASE teamboard_test;"   # once
+npm run build                                            # once; page tests need the built assets
+php artisan test
+```
+
+GitHub Actions runs the same tests on every pull request (`.github/workflows/tests.yml`).
+
+## Backups
+
+```bash
+scripts/backup.sh     # database dump + uploaded files into backups/ (not committed)
+```
+
+See [docs/maintenance.md](docs/maintenance.md) for scheduling and restoring.
+
+## Documentation
+
+- [Deployment guide](docs/deployment.md): Apache virtual host, `.env` for development vs production, folder permissions
+- [Maintenance](docs/maintenance.md): logs, backups, restore, updates
+- [Security report](docs/security-report.md): pen test results and fixes
+- [Contributing](CONTRIBUTING.md): Git rules, review ring, commit messages
+
 ## Working on the project
 
 - Never commit to `main`. Work on your own branch and open a pull request into `main`.
