@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,9 +19,16 @@ Route::middleware('auth')->group(function () {
 
 // --- Placeholders (Member 1). Each owner replaces their own line with their real routes. ---
 Route::middleware('auth')->group(function () {
-    Route::view('/employees', 'placeholder', ['name' => 'Directory'])->name('employees.index');         // Member 2
     Route::view('/announcements', 'placeholder', ['name' => 'Notices'])->name('announcements.index');   // Member 3
     Route::view('/documents', 'placeholder', ['name' => 'Documents'])->name('documents.index');         // Member 4
+});
+
+// --- Employee directory (Member 2) ---
+Route::middleware('auth')->group(function () {
+    Route::resource('employees', EmployeeController::class)->only(['index', 'show']);
+});
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::resource('employees', EmployeeController::class)->only(['edit', 'update', 'destroy']);
 });
 
 require __DIR__.'/auth.php';
